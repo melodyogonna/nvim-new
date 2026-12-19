@@ -7,6 +7,7 @@ return {
   "AstroNvim/astrocommunity",
   { import = "astrocommunity.pack.lua" },
   { import = "astrocommunity.pack.go" },
+  { import = "astrocommunity.pack.html-css" },
   { import = "astrocommunity.pack.rust" },
   -- Base pack with basedpyright and ruff
   { import = "astrocommunity.pack.python.base" },
