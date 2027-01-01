@@ -1,1 +1,1 @@
-return { "carderne/pi-nvim", config = {} }
+return { "melodyogonna/pi-nvim", config = {} }
