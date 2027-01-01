@@ -4,11 +4,10 @@ return {
   -- If you want to use the home shortcut '~' here you need to call 'vim.fn.expand':
   -- event = { "bufreadpre " .. vim.fn.expand "~" .. "/my-vault/**.md" },
   lazy = true,
-  cmd = { "ObsidianWorkspace" },
+  cmd = { "Obsidian workspace" },
   dependencies = {
     "nvim-lua/plenary.nvim",
     "hrsh7th/nvim-cmp",
-    "nvim-telescope/telescope.nvim",
     {
       "AstroNvim/astrocore",
       opts = {
@@ -16,8 +15,8 @@ return {
           n = {
             ["gf"] = {
               function()
-                if require("obsidian").util.cursor_on_markdown_link() then
-                  return "<Cmd>ObsidianFollowLink<CR>"
+                if require("obsidian.api").cursor_link() then
+                  return "<Cmd>Obsidian follow_link<CR>"
                 else
                   return "gf"
                 end
@@ -30,9 +29,12 @@ return {
     },
   },
   opts = {
+    legacy_commands = false,
     notes_subdir = "Thoughts",
     new_notes_location = "notes_subdir",
-    finder = "telescope.nvim",
+    picker = {
+      name = "snacks.picker",
+    },
     workspaces = {
       {
         name = "my_notes",
@@ -41,7 +43,7 @@ return {
     },
 
     templates = {
-      subdir = "Templates",
+      folder = "Templates",
       date_format = "%Y-%m-%d-%a",
       time_format = "%H:%M",
     },
@@ -51,7 +53,7 @@ return {
     },
 
     attachments = {
-      img_folder = "Media",
+      folder = "Media",
       img_name_func = function() return string.format("Pasted image %s", os.date "%Y%m%d%H%M%S") end,
     },
 
@@ -66,9 +68,5 @@ return {
 
       return tostring(os.time()) .. "-" .. suffix
     end,
-
-    -- Optional, by default when you use `:ObsidianFollowLink` on a link to an external
-    -- URL it will be ignored but you can customize this behavior here.
-    follow_url_func = vim.ui.open or function(url) require("astrocore").system_open(url) end,
   },
 }

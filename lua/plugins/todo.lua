@@ -1,7 +1,7 @@
 return {
   "folke/todo-comments.nvim",
   dependencies = { "nvim-lua/plenary.nvim" },
-  cmd = { "TodoQuickFix", "TodoTelescope" },
+  event = "VeryLazy",
   opts = {
     -- your configuration comes here
     -- or leave it empty to use the default settings

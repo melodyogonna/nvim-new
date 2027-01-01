@@ -22,25 +22,28 @@ return {
           ["<C-b>"] = { "<cmd>Oil<cr>", desc = "Toggle Explorer" },
 
           -- Obsidian
-          ["<leader>ow"] = { "<cmd>ObsidianWorkspace<cr>", desc = "Obsidian Workspace" },
-          ["<leader>oo"] = { "<cmd>ObsidianQuickSwitch<cr>", desc = "Obsidian Open" },
+          ["<leader>ow"] = { "<cmd>Obsidian workspace<cr>", desc = "Obsidian Workspace" },
+          ["<leader>oo"] = { "<cmd>Obsidian quick_switch<cr>", desc = "Obsidian Open" },
           ["<leader>oi"] = { "<cmd>Obsidian template<cr>", desc = "Obsidian Insert template" },
-          ["<leader>of"] = { "<cmd>ObsidianSearch<cr>", desc = "Obsidian Search" },
-          ["<leader>od"] = { "<cmd>ObsidianToday<cr>", desc = "Obsidian Daily" },
+          ["<leader>of"] = { "<cmd>Obsidian search<cr>", desc = "Obsidian Search" },
+          ["<leader>od"] = { "<cmd>Obsidian today<cr>", desc = "Obsidian Daily" },
           ["<leader>ofd"] = { "<cmd>Obsidian dailies<cr>", desc = "Obsidian find dailies" },
-          ["<leader>on"] = { "<cmd>ObsidianNew<cr>", desc = "Obsidian New" },
+          ["<leader>on"] = { "<cmd>Obsidian new<cr>", desc = "Obsidian New" },
 
           ["<leader>gg"] = { "<cmd>Neogit<cr>", desc = "Neogit Main Page" },
           -- quick save
           -- ["<C-s>"] = { ":w!<cr>", desc = "Save File" },  -- change description but the same command
           ["<leader>co"] = { "<cmd>copen<cr>", desc = "Open quickfix list" },
-          ["<leader>ct"] = { "<cmd>TodoQuickFix<cr>", desc = "Open quickfix list todo" },
+          ["<leader>ct"] = {
+            function() Snacks.picker.todo_comments() end,
+            desc = "Search TODOs (send to quickfix with <C-q>)",
+          },
           -- Todo comments
-          ["]t"] = { function() require("todo-comments").jump_prev() end, desc = "Next todo comment" },
+          ["]t"] = { function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
           ["[t"] = { function() require("todo-comments").jump_prev() end, desc = "Previous todo comment" },
 
-          -- telescope
-          ["<leader>ft"] = { "<cmd>TodoTelescope<cr>", desc = "Open telescope todo" },
+          -- snacks picker
+          ["<leader>ft"] = { function() Snacks.picker.todo_comments() end, desc = "Search TODOs" },
         },
         t = {
           -- setting a mapping to false will disable it
@@ -49,7 +52,7 @@ return {
         },
         v = {
           ["<leader>fc"] = {
-            function() require("telescope.builtin").grep_string() end,
+            function() Snacks.picker.grep() end,
             desc = "Search selection under cursor",
           },
         },
